@@ -1,0 +1,44 @@
+// App Store Connect helper. MODE=check only reads. MODE=submit attaches build 45 to version 1.0, sets the review notes and submits.
+import crypto from 'node:crypto'; import fs from 'node:fs';
+const { KEY_ID, ISSUER, KEY_P8, MODE = 'check', BUILD = '45', BUNDLE = 'app.facecouture.studio' } = process.env;
+const NOTES = fs.readFileSync('scripts/review-notes.txt', 'utf8').trim();
+function jwt() { const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'); const now = Math.floor(Date.now() / 1000);
+  const h = b({ alg: 'ES256', kid: KEY_ID, typ: 'JWT' }), p = b({ iss: ISSUER, iat: now, exp: now + 900, aud: 'appstoreconnect-v1' });
+  const s = crypto.sign('sha256', Buffer.from(h + '.' + p), { key: KEY_P8.replace(/\\n/g, '\n'), dsaEncoding: 'ieee-p1363' }).toString('base64url'); return h + '.' + p + '.' + s; }
+async function api(method, path, body) { const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: 'Bearer ' + jwt(), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const t = await r.text(); if (!r.ok) throw new Error(method + ' ' + path + ' -> ' + r.status + ' ' + t.slice(0, 600)); return t ? JSON.parse(t) : {}; }
+const out = []; const say = (...a) => { const l = a.join(' '); out.push(l); console.log(l); };
+try {
+  const app = (await api('GET', `/v1/apps?filter[bundleId]=${BUNDLE}`)).data[0]; say('App:', app.attributes.name, app.id);
+  const vers = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data;
+  for (const v of vers) say('Version', v.attributes.versionString, 'state:', v.attributes.appStoreState, '| release:', v.attributes.releaseType);
+  const v = vers.find(x => x.attributes.versionString.startsWith('1.0')); if (!v) throw new Error('no 1.0 version');
+  const cur = await api('GET', `/v1/appStoreVersions/${v.id}/build`).catch(() => ({})); say('Build attached now:', cur.data ? cur.data.attributes.version : 'none');
+  const bs = (await api('GET', `/v1/builds?filter[app]=${app.id}&filter[version]=${BUILD}&limit=5`)).data;
+  const b = bs[0]; say('Build', BUILD, b ? ('processing: ' + b.attributes.processingState + ' | expired: ' + b.attributes.expired + ' | encryption answered: ' + (b.attributes.usesNonExemptEncryption === false ? 'yes (none)' : String(b.attributes.usesNonExemptEncryption))) : 'NOT FOUND');
+  const info = (await api('GET', `/v1/apps/${app.id}/appInfos`)).data;
+  for (const i of info) { say('App info state:', i.attributes.appStoreState || i.attributes.state, '| age rating:', i.attributes.appStoreAgeRating);
+    const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data; for (const l of loc) say('  Name:', l.attributes.name, '| Subtitle:', l.attributes.subtitle, '| Privacy URL:', l.attributes.privacyPolicyUrl); }
+  const vl = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data;
+  for (const l of vl) { const d = (l.attributes.description || ''); say('Listing', l.attributes.locale, '| keywords:', l.attributes.keywords, '| description mentions AI/price:', /\bAI\b|\$\d|subscri|free trial/i.test(d) ? 'YES' : 'no', '| support:', l.attributes.supportUrl);
+    const shots = (await api('GET', `/v1/appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data; say('  Screenshot sets:', shots.map(s => s.attributes.screenshotDisplayType).join(', ') || 'none'); }
+  let rd = await api('GET', `/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({}));
+  say('Review notes now:', rd.data ? JSON.stringify((rd.data.attributes.notes || '').slice(0, 120)) + ' | demo account required: ' + rd.data.attributes.demoAccountRequired : 'none');
+  const subs = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data;
+  for (const s of subs) say('Review submission', s.id, 'state:', s.attributes.state, s.attributes.submittedDate || '');
+  if (MODE === 'submit') {
+    if (!b || b.attributes.processingState !== 'VALID') throw new Error('build ' + BUILD + ' is not ready');
+    if (b.attributes.usesNonExemptEncryption !== false) await api('PATCH', `/v1/builds/${b.id}`, { data: { type: 'builds', id: b.id, attributes: { usesNonExemptEncryption: false } } });
+    await api('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: 'builds', id: b.id } }); say('Attached build', BUILD);
+    if (rd.data) await api('PATCH', `/v1/appStoreReviewDetails/${rd.data.id}`, { data: { type: 'appStoreReviewDetails', id: rd.data.id, attributes: { notes: NOTES, demoAccountRequired: false } } });
+    else await api('POST', `/v1/appStoreReviewDetails`, { data: { type: 'appStoreReviewDetails', attributes: { notes: NOTES, demoAccountRequired: false }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+    say('Review notes set');
+    let sub = subs.find(s => ['UNRESOLVED_ISSUES', 'READY_FOR_REVIEW'].includes(s.attributes.state));
+    if (!sub) { sub = (await api('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
+      await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } }); }
+    await api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } });
+    const after = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)).data;
+    for (const x of after) say('NOW: version', x.attributes.versionString, 'state:', x.attributes.appStoreState);
+  }
+} catch (e) { say('PROBLEM:', e.message); process.exitCode = 1; }
+fs.mkdirSync('asc-out', { recursive: true }); fs.writeFileSync('asc-out/result.txt', out.join('\n') + '\n');

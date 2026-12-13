@@ -1,0 +1,24 @@
+name: App Store Connect (check or submit)
+on:
+  push:
+    branches: [ci-asc]
+permissions:
+  contents: write
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/asc-submit.mjs
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID || secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID || secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_PRIVATE_KEY || secrets.ASC_KEY_P8 }}
+          MODE: ${{ hashFiles('scripts/SUBMIT-NOW') != '' && 'submit' || 'check' }}
+      - if: always()
+        run: |
+          cd asc-out; git init -q; git checkout -q -b ci-asc-out; git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "asc $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-asc-out
