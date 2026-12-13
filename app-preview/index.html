@@ -2923,16 +2923,16 @@ addReel();setTimeout(addReel,1500);
    stronger blemish and scar cover, deeper natural sculpt. Lipstick, blush, eyeshadow and skin tone stay exactly as the artist did them. */
 ;(function(){try{
 if(typeof VIBES!=='object'||!VIBES.artist)return;
-VIBES.artistplus={n:'Makeup Artist Plus',t:'Stronger retouch, same makeup',g:'#2b1636,#c9a24a',d:1,look:'natural',artist:1,
+VIBES.artistplus={n:'Makeup Artist · Stronger',t:'Stronger retouch, same makeup',g:'#2b1636,#c9a24a',d:1,look:'natural',artist:1,
  adj:{light:0,contrast:4,color:0,warmth:0,softness:4,detail:6,vignette:3},
  beauty:{smooth:40,foundation:10,concealer:24,blemish:85,scars:70,wrinkles:42,faceLight:0,gloss:30},
  sh:{artist:1,artistPlus:1,glossShade:'clear',lipNat:1}};
-var row=document.getElementById('finRow');if(row&&!row.querySelector('[data-vibe="artistplus"]'))row.insertAdjacentHTML('beforeend','<button class="vibe artistHidden" data-vibe="artistplus" data-tag="fin" tabindex="-1" aria-hidden="true"><b>Makeup Artist Plus</b></button>');
+var row=document.getElementById('finRow');if(row&&!row.querySelector('[data-vibe="artistplus"]'))row.insertAdjacentHTML('beforeend','<button class="vibe artistHidden" data-vibe="artistplus" data-tag="fin" tabindex="-1" aria-hidden="true"><b>Makeup Artist · Stronger</b></button>');
 var am=document.getElementById('artistMode');if(am&&!document.getElementById('artistPlus')){var b=document.createElement('button');b.type='button';b.id='artistPlus';
-b.innerHTML='<span class="apText"><b>Makeup Artist Plus</b><span>Stronger retouch: airbrushed skin, stronger blemish cover, deeper sculpt. Makeup colours stay the same.</span></span><span class="apGo">Try Plus</span>';
+b.innerHTML='<span class="apText"><b>Stronger retouch</b><span>Airbrushed skin, stronger blemish cover, deeper sculpt. Makeup colours stay the same.</span></span><span class="apGo">Apply</span>';
 b.onclick=function(){applyVibe('artistplus')};am.insertAdjacentElement('afterend',b)}
 var st=document.createElement('style');st.textContent='#finRow .artistHidden{display:none!important}#artistPlus{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:-6px 0 14px;padding:12px 14px;border-radius:16px;border:1.5px solid #c9a24a;background:#fffaf2;color:#2b1636;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}#artistPlus .apText{display:grid;gap:2px;flex:1;min-width:0}#artistPlus b{font-size:16px}#artistPlus .apText span{font-size:12.5px;line-height:1.35;color:#6b5a72}#artistPlus .apGo{flex:none;font-weight:700;font-size:13px;color:#2b1636;background:linear-gradient(135deg,#f3dc96,#c9a24a);padding:8px 13px;border-radius:999px}#artistPlus.on{background:linear-gradient(135deg,#2b1636,#4a2642);color:#fff}#artistPlus.on .apText span{color:#f1e4ec}#artistPlus:focus-visible{outline:3px solid #c9a24a;outline-offset:3px}:root[data-fcstyle="men"] #artistPlus{display:none!important}';document.head.appendChild(st);
-setInterval(function(){var bt=document.getElementById('artistPlus');if(!bt)return;var on=!!(typeof lastRecipe!=='undefined'&&lastRecipe&&lastRecipe.key==='artistplus');if(bt.classList.contains('on')!==on){bt.classList.toggle('on',on);var g=bt.querySelector('.apGo');if(g)g.textContent=on?'Applied':'Try Plus'}},400);
+setInterval(function(){var bt=document.getElementById('artistPlus');if(!bt)return;var on=!!(typeof lastRecipe!=='undefined'&&lastRecipe&&lastRecipe.key==='artistplus');if(bt.classList.contains('on')!==on){bt.classList.toggle('on',on);var g=bt.querySelector('.apGo');if(g)g.textContent=on?'Applied':'Apply'}},400);
 }catch(e){console.warn('v56 artist plus',e)}})();
 </script>
 <script>
