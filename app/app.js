@@ -234,7 +234,7 @@
       if (panel) { var y = h.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - head; panel.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
       else h.scrollIntoView({ behavior: 'smooth', block: 'start' });
       h.classList.add('fcFlash'); setTimeout(function () { h.classList.remove('fcFlash'); }, 1600);
-      var sb = document.querySelector('#packSets [data-set="' + PACKSET + '"]'); if (sb) sb.click();
+      var sb = document.querySelector('#packSets [data-set="' + PACKSET + '"]'); if (sb) { var _t = window.toast; window.toast = function () {}; try { sb.click(); } finally { window.toast = _t; } } // pre-picked quietly: no message over the Platform Pack buttons
     }, 450);
   }
   var PACKSET = 'social';

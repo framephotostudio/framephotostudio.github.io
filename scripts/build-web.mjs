@@ -112,7 +112,7 @@ appAll('Premium AI version · uses 1 AI look', 'AI version · uses 1 AI look', '
 appAll('<span>Premium AI &middot; each uses 1 AI look</span>', '<span>Each uses 1 of today&rsquo;s AI looks</span>', 'AI Studio label');
 appAll('<p class="prolabel">✦ FRAME PRO · PREMIUM AI</p><button class="btn full" id="aiUpgrade">See Pro plans</button>', '<p class="prolabel"></p><button class="btn full" id="aiUpgrade" hidden></button>', 'old AI tab label');
 appAll('Tap Couture Glow for your premium AI makeover.', 'Tap Couture Glow for your AI makeover.', 'Couture Glow tip');
-appAll('Your photos are edited on your device and are not uploaded to Face Couture.', 'Your photos are edited on your iPhone. A photo is sent only when you choose an AI feature and agree.', 'privacy note');
+appAll('Your photos are edited on your device and are not uploaded to Face Couture.', TRYON ? 'Your photos are edited on your iPhone. A photo is sent only when you choose an AI feature and agree.' : 'Your photos are edited on your iPhone and never leave it.', 'privacy note'); // 1.0 has no AI, so no photo is ever sent
 appAll("st.textContent=files.length+' photos styled'", "st.textContent=files.length+(files.length===1?' photo':' photos')+' styled'", 'carousel count');
 appAll('>Add your music or recorded voiceover<', '>Add your music or a voiceover file<', 'video audio label');
 html = html.replace(/<link rel="manifest"[^>]*>/, ''); // website install manifest (not used in the app)
@@ -134,6 +134,7 @@ fs.writeFileSync(path.join(OUT, 'app-config.js'), 'window.FC_CONFIG=' + JSON.str
 { const h = html.search(/<head(\s[^>]*)?>/i), hEnd = html.indexOf('>', h) + 1; html = html.slice(0, hEnd) + '<script>window.__FC_APP=true' + (TRYON ? '' : ';window.__FC_NO_TRYON=true;window.__FC_NO_AI=true') + '</script><script src="app-config.js"></script><script src="app-early.js"></script><script src="app-api.js"></script>' + html.slice(hEnd); }
 { const i = html.indexOf('</head>'); html = html.slice(0, i) + '<link rel="stylesheet" href="app.css">' + html.slice(i); }
 { const i = html.lastIndexOf('</body>'); html = html.slice(0, i) + '<script src="app.js"></script><script src="app-settings.js"></script>' + html.slice(i); }
+if (!TRYON && /choose an AI feature and agree/i.test(html)) throw new Error('1.0 has no AI: the app still says photos are sent to AI. Update scripts/build-web.mjs.');
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 for (const f of ['app.css', 'app.js', 'app-early.js', 'app-api.js', 'app-settings.js']) fs.copyFileSync(path.join('app', f), path.join(OUT, f));
 // the app's own Privacy policy, Terms, Support and Delete-my-data pages are bundled so they open offline inside the app
