@@ -90,7 +90,13 @@ try {
     if (rd.data) await api('PATCH', `/v1/appStoreReviewDetails/${rd.data.id}`, { data: { type: 'appStoreReviewDetails', id: rd.data.id, attributes: { notes: NOTES, demoAccountRequired: false } } });
     else await api('POST', `/v1/appStoreReviewDetails`, { data: { type: 'appStoreReviewDetails', attributes: { notes: NOTES, demoAccountRequired: false }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
     say('Review notes set');
-    let sub = subs.find(s => ['UNRESOLVED_ISSUES', 'READY_FOR_REVIEW'].includes(s.attributes.state));
+    for (const o of subs.filter(s => s.attributes.state === 'UNRESOLVED_ISSUES')) {
+      const r = await api('PATCH', `/v1/reviewSubmissions/${o.id}`, { data: { type: 'reviewSubmissions', id: o.id, attributes: { canceled: true } } }).catch(e => ({ err: e.message }));
+      say('Close old rejected submission:', r.err ? r.err.slice(0, 600) : 'ok ' + r.data.attributes.state); }
+    await new Promise(r => setTimeout(r, 15000));
+    const subs2 = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data;
+    for (const s of subs2) say('Submission now', s.id, s.attributes.state);
+    let sub = subs2.find(s => ['READY_FOR_REVIEW'].includes(s.attributes.state));
     if (!sub) { sub = (await api('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
       await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } }); }
     const items = (await api('GET', `/v1/reviewSubmissions/${sub.id}/items?include=appStoreVersion`)).data;
@@ -99,7 +105,7 @@ try {
       await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } }); say('Added version 1.0 to the submission'); }
     for (const i of items) if (i.attributes.state === 'REJECTED') { const r = await api('PATCH', `/v1/reviewSubmissionItems/${i.id}`, { data: { type: 'reviewSubmissionItems', id: i.id, attributes: { resolved: true } } }).catch(e => ({ err: e.message })); say('Mark rejected item resolved:', r.err ? r.err.slice(0, 400) : 'ok ' + r.data.attributes.state); }
     let done = false;
-    for (let t = 0; t < 6 && !done; t++) {
+    for (let t = 0; t < 3 && !done; t++) {
       try { await api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } }); done = true; say('SUBMITTED for review'); }
       catch (e) { say('Try', t + 1, 'not yet:', e.message.match(/"detail" : "([^"]+)"(?![\s\S]*"detail")/) ? e.message.match(/"detail" : "([^"]+)"(?![\s\S]*"detail")/)[1] : e.message.slice(0, 300)); await new Promise(r => setTimeout(r, 60000)); }
     }
