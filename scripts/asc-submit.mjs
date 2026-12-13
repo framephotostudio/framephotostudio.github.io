@@ -26,6 +26,17 @@ try {
   say('Review notes now:', rd.data ? JSON.stringify((rd.data.attributes.notes || '').slice(0, 120)) + ' | demo account required: ' + rd.data.attributes.demoAccountRequired : 'none');
   const subs = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data;
   for (const s of subs) say('Review submission', s.id, 'state:', s.attributes.state, s.attributes.submittedDate || '');
+  if (MODE === 'meta') {
+    const M = JSON.parse(fs.readFileSync('scripts/listing-1.0.json', 'utf8'));
+    for (const i of info) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data;
+      for (const l of loc) if (l.attributes.locale === 'en-US') { await api('PATCH', `/v1/appInfoLocalizations/${l.id}`, { data: { type: 'appInfoLocalizations', id: l.id, attributes: { name: M.name, subtitle: M.subtitle } } }); say('Set name + subtitle'); } }
+    for (const l of vl) if (l.attributes.locale === 'en-US') { await api('PATCH', `/v1/appStoreVersionLocalizations/${l.id}`, { data: { type: 'appStoreVersionLocalizations', id: l.id, attributes: { description: M.description, keywords: M.keywords, promotionalText: M.promo } } }); say('Set description, keywords, promotional text'); }
+    if (rd.data) { await api('PATCH', `/v1/appStoreReviewDetails/${rd.data.id}`, { data: { type: 'appStoreReviewDetails', id: rd.data.id, attributes: { notes: NOTES, demoAccountRequired: false } } }); say('Set review notes'); }
+    const info2 = (await api('GET', `/v1/apps/${app.id}/appInfos`)).data;
+    for (const i of info2) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data; for (const l of loc) say('NOW Name:', l.attributes.name, '| Subtitle:', l.attributes.subtitle); }
+    const vl2 = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data;
+    for (const l of vl2) say('NOW keywords:', l.attributes.keywords, '| description mentions AI/price:', /\bAI\b|\$\d|subscri|free trial/i.test(l.attributes.description || '') ? 'YES' : 'no');
+  }
   if (MODE === 'submit') {
     if (!b || b.attributes.processingState !== 'VALID') throw new Error('build ' + BUILD + ' is not ready');
     if (b.attributes.usesNonExemptEncryption !== false) await api('PATCH', `/v1/builds/${b.id}`, { data: { type: 'builds', id: b.id, attributes: { usesNonExemptEncryption: false } } });
