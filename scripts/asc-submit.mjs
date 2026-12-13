@@ -26,6 +26,19 @@ try {
   say('Review notes now:', rd.data ? JSON.stringify((rd.data.attributes.notes || '').slice(0, 120)) + ' | demo account required: ' + rd.data.attributes.demoAccountRequired : 'none');
   const subs = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data;
   for (const s of subs) say('Review submission', s.id, 'state:', s.attributes.state, s.attributes.submittedDate || '');
+
+  if (MODE === 'check' || MODE === 'submit') {
+    const show = (k, o) => say('DIAG', k + ':', JSON.stringify(o).slice(0, 900));
+    const full = (await api('GET', `/v1/apps/${app.id}`)).data.attributes; show('app', { contentRights: full.contentRightsDeclaration, primaryLocale: full.primaryLocale });
+    const va = (await api('GET', `/v1/appStoreVersions/${v.id}`)).data.attributes; show('version', { copyright: va.copyright, releaseType: va.releaseType, earliest: va.earliestReleaseDate, downloadable: va.downloadable });
+    for (const i of info) { const ar = await api('GET', `/v1/appInfos/${i.id}/ageRatingDeclaration`).catch(e => ({ err: e.message }));
+      if (ar.data) { const a = ar.data.attributes; const empty = Object.keys(a).filter(k => a[k] === null); show('age rating blanks', empty); } else show('age rating', ar.err);
+      const pc = await api('GET', `/v1/appInfos/${i.id}/primaryCategory`).catch(e => ({ err: e.message })); show('category', pc.data ? pc.data.id : pc.err); }
+    const pr = await api('GET', `/v1/apps/${app.id}/appPriceSchedule`).catch(e => ({ err: e.message })); show('price schedule', pr.data ? 'set' : pr.err);
+    const av = await api('GET', `/v2/appAvailabilities/${app.id}`).catch(e => ({ err: e.message })); show('availability', av.data ? av.data.attributes : (av.err || '').slice(0, 200));
+    const rdx = await api('GET', `/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({})); if (rdx.data) { const a = rdx.data.attributes; show('review contact', { first: !!a.contactFirstName, last: !!a.contactLastName, phone: !!a.contactPhone, email: !!a.contactEmail }); }
+    for (const l of vl) { const a = (await api('GET', `/v1/appStoreVersionLocalizations/${l.id}`)).data.attributes; show('listing ' + l.attributes.locale, { desc: (a.description || '').length, kw: !!a.keywords, support: a.supportUrl, marketing: a.marketingUrl }); }
+  }
   if (MODE === 'meta') {
     const M = JSON.parse(fs.readFileSync('scripts/listing-1.0.json', 'utf8'));
     for (const i of info) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data;
