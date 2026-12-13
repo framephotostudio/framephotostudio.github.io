@@ -1,6 +1,6 @@
-// App Store Connect helper. MODE=check only reads. MODE=submit attaches build 45 to version 1.0, sets the review notes and submits.
+// App Store Connect helper. MODE=check only reads. MODE=submit attaches the build to version 1.0, sets the review notes and submits.
 import crypto from 'node:crypto'; import fs from 'node:fs';
-const { KEY_ID, ISSUER, KEY_P8, MODE = 'check', BUILD = '45', BUNDLE = 'app.facecouture.studio' } = process.env;
+const { KEY_ID, ISSUER, KEY_P8, MODE = 'check', BUILD = '46', BUNDLE = 'app.facecouture.studio' } = process.env;
 const NOTES = fs.readFileSync('scripts/review-notes.txt', 'utf8').trim();
 function jwt() { const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'); const now = Math.floor(Date.now() / 1000);
   const h = b({ alg: 'ES256', kid: KEY_ID, typ: 'JWT' }), p = b({ iss: ISSUER, iat: now, exp: now + 900, aud: 'appstoreconnect-v1' });
@@ -36,6 +36,31 @@ try {
     for (const i of info2) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data; for (const l of loc) say('NOW Name:', l.attributes.name, '| Subtitle:', l.attributes.subtitle); }
     const vl2 = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data;
     for (const l of vl2) say('NOW keywords:', l.attributes.keywords, '| description mentions AI/price:', /\bAI\b|\$\d|subscri|free trial/i.test(l.attributes.description || '') ? 'YES' : 'no');
+  }
+
+  if (MODE === 'shots') {
+    const en = vl.find(l => l.attributes.locale === 'en-US') || vl[0]; if (!en) throw new Error('no listing');
+    const sets = (await api('GET', `/v1/appStoreVersionLocalizations/${en.id}/appScreenshotSets`)).data;
+    for (const st of sets) { await api('DELETE', `/v1/appScreenshotSets/${st.id}`); say('Removed old screenshot set', st.attributes.screenshotDisplayType); }
+    const T = process.env.SHOT_TYPE || 'APP_IPHONE_67';
+    const set = (await api('POST', '/v1/appScreenshotSets', { data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: T }, relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: en.id } } } } })).data;
+    say('Created screenshot set', T);
+    const ids = [];
+    for (const n of [1, 2, 3, 4, 5, 6]) {
+      const file = `store/shots-1.0/${n}.png`, buf = fs.readFileSync(file);
+      const sh = (await api('POST', '/v1/appScreenshots', { data: { type: 'appScreenshots', attributes: { fileName: `face-couture-${n}.png`, fileSize: buf.length }, relationships: { appScreenshotSet: { data: { type: 'appScreenshotSets', id: set.id } } } } })).data;
+      for (const op of sh.attributes.uploadOperations) {
+        const h = {}; for (const x of op.requestHeaders || []) h[x.name] = x.value;
+        const r = await fetch(op.url, { method: op.method, headers: h, body: buf.subarray(op.offset, op.offset + op.length) }); if (!r.ok) throw new Error('upload part failed ' + r.status);
+      }
+      await api('PATCH', `/v1/appScreenshots/${sh.id}`, { data: { type: 'appScreenshots', id: sh.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(buf).digest('hex') } } });
+      ids.push(sh.id); say('Uploaded screenshot', n);
+    }
+    for (let t = 0; t < 40; t++) {
+      await new Promise(r => setTimeout(r, 6000));
+      const st = []; for (const id of ids) { const a = (await api('GET', `/v1/appScreenshots/${id}`)).data.attributes; st.push((a.assetDeliveryState || {}).state + ((a.assetDeliveryState || {}).errors || []).map(e => ' ' + (e.description || e.code)).join('')); }
+      if (st.every(x => x.startsWith('COMPLETE')) || st.some(x => x.startsWith('FAILED')) || t === 39) { st.forEach((x, i) => say('Screenshot', i + 1, 'Apple status:', x)); break; }
+    }
   }
   if (MODE === 'submit') {
     if (!b || b.attributes.processingState !== 'VALID') throw new Error('build ' + BUILD + ' is not ready');
