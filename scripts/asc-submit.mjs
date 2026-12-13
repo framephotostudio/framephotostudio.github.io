@@ -76,6 +76,14 @@ try {
     }
   }
   if (MODE === 'submit') {
+    for (const i of info) { const ar = (await api('GET', `/v1/appInfos/${i.id}/ageRatingDeclaration`)).data; const a = ar.attributes; const want = {};
+      for (const k of ['datingAndRelationships', 'sharedLocation']) if (k in a && a[k] === null) want[k] = false;
+      if (Object.keys(want).length) { let ok = null;
+        for (const val of [false, 'NONE']) { const body = {}; for (const k in want) body[k] = val;
+          try { await api('PATCH', `/v1/ageRatingDeclarations/${ar.id}`, { data: { type: 'ageRatingDeclarations', id: ar.id, attributes: body } }); ok = val; break; } catch (e) { say('Age rating answer as', JSON.stringify(val), 'refused:', e.message.slice(0, 500)); } }
+        if (ok === null) throw new Error('could not answer the new age rating questions');
+        say('Answered new age rating questions (No):', Object.keys(want).join(', '), 'as', JSON.stringify(ok)); }
+      const r2 = (await api('GET', `/v1/appInfos/${i.id}`)).data.attributes; say('Age rating now:', r2.appStoreAgeRating); }
     if (!b || b.attributes.processingState !== 'VALID') throw new Error('build ' + BUILD + ' is not ready');
     if (b.attributes.usesNonExemptEncryption !== false) await api('PATCH', `/v1/builds/${b.id}`, { data: { type: 'builds', id: b.id, attributes: { usesNonExemptEncryption: false } } });
     await api('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: 'builds', id: b.id } }); say('Attached build', BUILD);
