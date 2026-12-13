@@ -6,7 +6,7 @@ function jwt() { const b = o => Buffer.from(JSON.stringify(o)).toString('base64u
   const h = b({ alg: 'ES256', kid: KEY_ID, typ: 'JWT' }), p = b({ iss: ISSUER, iat: now, exp: now + 900, aud: 'appstoreconnect-v1' });
   const s = crypto.sign('sha256', Buffer.from(h + '.' + p), { key: KEY_P8.replace(/\\n/g, '\n'), dsaEncoding: 'ieee-p1363' }).toString('base64url'); return h + '.' + p + '.' + s; }
 async function api(method, path, body) { const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: 'Bearer ' + jwt(), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  const t = await r.text(); if (!r.ok) throw new Error(method + ' ' + path + ' -> ' + r.status + ' ' + t.slice(0, 600)); return t ? JSON.parse(t) : {}; }
+  const t = await r.text(); if (!r.ok) throw new Error(method + ' ' + path + ' -> ' + r.status + ' ' + t.replace(/\s+/g, ' ').slice(0, 4000)); return t ? JSON.parse(t) : {}; }
 const out = []; const say = (...a) => { const l = a.join(' '); out.push(l); console.log(l); };
 try {
   const app = (await api('GET', `/v1/apps?filter[bundleId]=${BUNDLE}`)).data[0]; say('App:', app.attributes.name, app.id);
