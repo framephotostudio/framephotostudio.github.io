@@ -1,0 +1,54 @@
+name: iPhone simulator check (no upload)
+# Builds build 45's code for the iPhone simulator, opens the app on a real iOS system and takes screenshots. Nothing goes to Apple.
+on:
+  push:
+    branches: [ci-sim-tour]
+permissions:
+  contents: write
+env:
+  DEPS: "@capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/ios@8 @capacitor/splash-screen@8.0.2 @capacitor/status-bar@8.0.4 @capacitor/share@8.0.3 @capacitor/filesystem@8.1.5 @capacitor/haptics@8.0.2 @capacitor/app@8.1.2 @capacitor/network@8.0.1 @capacitor/preferences@8.0.1 @capacitor/browser@8.0.5 @capacitor/camera@8.2.6"
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Use the newest Xcode
+        run: X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
+      - run: npm install $DEPS && (npm install @capacitor-community/in-app-review@8.0.0 || true) && npm install @capacitor-community/media@9.1.0
+      - run: npm run build:web
+      - run: npx cap add ios && bash scripts/native-setup.sh ios && npx cap sync ios
+        env: { APP_VERSION: '1.0.0', BUILD_NUMBER: '45' }
+      - name: Build for the simulator
+        run: |
+          set -o pipefail; cd ios/App
+          if [ -d App.xcworkspace ]; then T="-workspace App.xcworkspace"; else T="-project App.xcodeproj"; fi
+          xcodebuild $T -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" build CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/b.log" 2>&1 || { grep -n 'error:' "$RUNNER_TEMP/b.log" | head -30; exit 65; }
+      - name: Open the app on an iPhone simulator and take screenshots
+        run: |
+          mkdir -p out
+          APP=$(find "$RUNNER_TEMP/dd" -name App.app -path '*iphonesimulator*' | head -1); echo "$APP"
+          DEV=$(xcrun simctl list devices available | grep -E 'iPhone 1[5-7]( Pro)? \(' | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/'); echo "device $DEV"
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time 9:41 --batteryLevel 100 --cellularBars 4 || true
+          xcrun simctl install "$DEV" "$APP"
+          xcrun simctl spawn "$DEV" log stream --style compact --predicate 'process == "App"' > out/app-log.txt 2>&1 &
+          xcrun simctl launch "$DEV" app.facecouture.studio; sleep 25; xcrun simctl io "$DEV" screenshot out/1-open.png
+          sleep 15; xcrun simctl io "$DEV" screenshot out/2-after-40s.png
+          xcrun simctl openurl "$DEV" facecouture://pack || true; sleep 15; xcrun simctl io "$DEV" screenshot out/3-platform-pack-link.png
+          xcrun simctl terminate "$DEV" app.facecouture.studio || true; sleep 3
+          xcrun simctl launch "$DEV" app.facecouture.studio; sleep 25; xcrun simctl io "$DEV" screenshot out/4-reopen.png
+          pgrep -f "App.app/App" >/dev/null && echo "APP STILL RUNNING: yes" | tee out/running.txt || echo "APP STILL RUNNING: NO (crash?)" | tee out/running.txt
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | tee out/crashes.txt || true
+          kill %1 || true
+          grep -i -E 'error|exception|crash|fatal' out/app-log.txt | grep -v -i 'xnnpack' | head -60 > out/app-errors.txt || true
+          ls -la out
+      - name: Save the results to the ci-sim-out branch
+        run: |
+          cd out; git init -q; git checkout -q -b ci-sim-out; git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "simulator check $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-sim-out
