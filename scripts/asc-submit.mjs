@@ -76,6 +76,12 @@ try {
     }
   }
   if (MODE === 'submit') {
+    { let url = `/v2/appAvailabilities/${app.id}/territoryAvailabilities?include=territory&limit=200`, chn = null, n = 0;
+      while (url && !chn) { const r = await api('GET', url); n += r.data.length; chn = r.data.find(t => ((t.relationships.territory || {}).data || {}).id === 'CHN');
+        url = r.links && r.links.next ? r.links.next.replace('https://api.appstoreconnect.apple.com', '') : null; }
+      if (!chn) say('China mainland not found among', n, 'territories');
+      else if (chn.attributes.available === false) say('China mainland already off');
+      else { await api('PATCH', `/v1/territoryAvailabilities/${chn.id}`, { data: { type: 'territoryAvailabilities', id: chn.id, attributes: { available: false } } }); say('China mainland turned off (other countries unchanged)'); } }
     for (const i of info) { const ar = (await api('GET', `/v1/appInfos/${i.id}/ageRatingDeclaration`)).data; const a = ar.attributes; const want = {};
       for (const k of ['datingAndRelationships', 'sharedLocation']) if (k in a && a[k] === null) want[k] = false;
       if (Object.keys(want).length) { let ok = null;
