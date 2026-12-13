@@ -1,1 +1,1 @@
-iPhone build request: 1.0.0 (build 45: Save tab privacy note matches 1.0 (photos never leave the iPhone), no message over Platform Pack on open, round status dot)
+iPhone build request: 1.0.0 (build 46: sample portrait shows the whole photo; Makeup Artist "Try Plus" renamed "Stronger retouch / Apply")
