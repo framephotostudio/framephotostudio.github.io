@@ -261,9 +261,13 @@
     // the built-in sample portrait goes in like a chosen photo, so every tool (and saving) works with it
     c.querySelector('.fcPackSample').addEventListener('click', function () {
       tap('LIGHT');
+      // the whole sample photo, not the head-only crop used on the website's before/after card
+      var full = null;
+      try { full = window.frameStyle === 'men' ? (typeof MAN_PHOTO === 'string' ? MAN_PHOTO : null) : (typeof demoImage !== 'undefined' && demoImage && demoImage.src) || null; } catch (e) {}
       var im = document.querySelector('.heroBA img.baImg:not(.baAfter)') || document.querySelector('img.baImg');
-      if (!im || !im.src) return;
-      fetch(im.src).then(function (r) { return r.blob(); }).then(function (b) {
+      var src = full || (im && im.src);
+      if (!src) return;
+      fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
         var f = new File([b], 'face-couture-sample.jpg', { type: b.type || 'image/jpeg' }), inp = document.getElementById('file'); if (!inp) return;
         var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files;
         inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
