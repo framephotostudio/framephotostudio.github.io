@@ -1,0 +1,321 @@
+[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_applyLoudnessInfo: [0x10cd2f560] P/IL item [0x10e0a8a00] I/HBX.06 is not the working item so no need to pass down loudnessinfo yet for track 0
+2026-12-13 06:00:38.726 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_AddToPlayQueue: [0x600003508e70] P/IL add 0x600003909a00 I/HBX.06 after 0x6000039070c0 I/HBX.05
+2026-12-13 06:00:38.726 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x600003508e70] P/IL adding item 0x600003909a00(0x10e0a8a00) I/HBX.06 to play queue after item 0x6000039070c0(0x10d01c600) I/HBX.05
+2026-12-13 06:00:38.726 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_addToPlayQueueInternal: [0x600003508e70] P/IL play queue now: [item 0x6000039b0680 I/HBX.02, item 0x6000039af810 I/HBX.03, item 0x600003906f20 I/HBX.04, item 0x6000039070c0 I/HBX.05, item 0x600003909a00 I/HBX.06]
+2026-12-13 06:00:38.727 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10cd2f560] P/IL new playback state: Playing (Player) (playerRate: 1.000), NEED TO update boss rate (1.000), previous state: Paused, change reason: ClientInitiated, playthrough prediction: likely, options: None
+2026-12-13 06:00:38.728 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_setBossRateWithFade: [0x10cd2f560] P/IL called, new rate = 1.000, previous rate = 0.000, fadeDuration = nan, itemTime nan, hostClockTime nan (now 1443.245 + nan)
+2026-12-13 06:00:38.728 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_applySoftwareVolume: [0x10cd2f560] P/IL rp: [FigRenderPipeline 0x10cc2f400], propertyName = SoftwareVolume1, targetVolume = 0.00, rampDuration = 0.00, synchronous = YES
+2026-12-13 06:00:38.729 Df App[27395:13ba0] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:2969  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-13 06:00:38.729 Df App[27395:13ba0] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:227   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x10c2217a0>; running count now 1
+2026-12-13 06:00:38.730 Df App[27395:13ba0] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2738  FetchAndLogFrameSize starting IO deviceID=95, frame size is 512
+2026-12-13 06:00:38.731 Df App[27395:13ba0] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2543  aqmeio@0x10d840c18: set input stream usage to 0 on device 95, err = 0
+2026-12-13 06:00:38.732 Df App[27395:13c19] [com.apple.coremedia:] <<<< VMC >>>> vmc2GMFigLogDumpStats: VMC(0x10e088a00): client pid 27395; timebase time: 0.000 s rate: 0.00. recent stats: cfq empty: 2 times; frames decoded: 1, dropped: 0; decode: mean 0.020 s, max: 0.020 s; codec service tier: 0.
+2026-12-13 06:00:38.732 Df App[27395:13c19] [com.apple.coremedia:] <<<< VMC >>>> vmc2GMFigLogDumpStats: VMC(0x10e088a00):Snapshots:
+CodecType: avc1, DecodedPixelBuffer: 420v, 350 x 206
+Last Decoded Frames [
+{PTS: 0.000 s, decode: 20.310 ms},
+]
+2026-12-13 06:00:38.833 Df App[27395:13ba0] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2706  aqmeio@0x10d840c18, device 95 (iOSSimulatorAudioDevice-27395-0), AudioDeviceStart (err 0)
+2026-12-13 06:00:38.847 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_applySoftwareVolume: [0x10cd2f560] P/IL rp: [FigRenderPipeline 0x10cc2f400], propertyName = SoftwareVolume5, targetVolume = 1.00, rampDuration = 0.00, synchronous = YES
+2026-12-13 06:00:38.847 Df App[27395:13b97] [com.apple.coremedia:] <<<< Alt >>>> FPSupport_GetDisplayRefreshInformation: displayMaxRefreshInterval:1/60 displayMinRefreshInterval:1/60 displayRefreshStep:0/0
+2026-12-13 06:00:38.848 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> FigPlaybackBossSetRateAndAnchorTime: <0x10cd3a120|I/HBX.02> called, newRate = 1.000, itemTime = nan, hostClockTime = nan = now (1443.365) + nan
+2026-12-13 06:00:38.848 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleReachedEndCallbackForTime: <0x10cd3a120|I/HBX.02> called, endTime = nan
+2026-12-13 06:00:38.848 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleAdvanceForOverlappedPlaybackCallbackForTime: <0x10cd3a120|I/HBX.02> called, advanceTime = nan
+2026-12-13 06:00:38.849 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossConfigureRatePlan: requested rate 1.000 => will use audio time compression rate 1.000, timebase rate 1.000, NON-snippetised playback
+2026-12-13 06:00:38.849 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossSetRateToNonZero: <0x10cd3a120|I/HBX.02> last preroll is not compatible: no previous preroll
+2026-12-13 06:00:38.850 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossStartPrerollAndSetPlayState: <0x10cd3a120|I/HBX.02> called, prerollRate == 1.000, itemTime = nan, hostClockTime = nan, prerollTime = nan, useSnippetPlayback = NO, currentTimebaseTime == 0.000, newPlayState = PrerollingWillPlay
+2026-12-13 06:00:38.850 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossSetMentorModesToForwardPlayback: <0x10cd3a120|I/HBX.02> called, tracks 0...1, start time 0.000, end time nan, rate 1.00, previousOutputDisposition=3
+2026-12-13 06:00:38.851 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossTrackShouldRemoveExcessFramesInRefreshIntervals: track 1: minFrameDuration 0.010000 < droppableFrameMinimumInterval 0.016667 * maxEditRate 1.00 * playRate 1.00 * 0.7 (0.012) => REMOVE excess frames
+2026-12-13 06:00:38.851 Df App[27395:13c17] [com.apple.coremedia:] <<<< FAQ >>>> faq_reset: [0x10c232150:0x10c232460] RP/IL.01 calling FigAudioQueueTimingShimReset
+2026-12-13 06:00:38.851 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossSetRateToNonZero: <0x10cd3a120|I/HBX.02> playState set to PrerollingWillPlay
+2026-12-13 06:00:38.853 Df App[27395:13c17] [com.apple.coremedia:] <<<< FAQ TIMING SHIM >>>> FigAudioQueueTimingShimReset: [0x600003006010] Calling AudioQueueReset(0x6b03001)
+2026-12-13 06:00:38.855 Df App[27395:13ba1] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_MentorPrerollComplete: <0x10cd3a120|I/HBX.02> track 1 v, currentOrder 0xbe5ca095cb5c3511 (2003), orderFromPayload 0xbe5ca095cb5c3511 (2003), DidReachPrerollLevel, CURRENT, masterOrder 0xbe5ca095cba86c11 (1000003), waitingForMentorPreroll
+2026-12-13 06:00:38.856 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_ReportAudioPlaybackThroughFigLog: [QE Critical][0x10cd2f560|P/IL]: <0x10d84a000|I/HBX.02>: [AudioFormat aac ] [AudioChannels 2] [Spatialization Eligible yes] [Client permits multi: no, stereo: no] [Spatialization no] [StereoSpatialization no]
+2026-12-13 06:00:38.857 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_applySoftwareVolume: [0x10cd2f560] P/IL rp: [FigRenderPipeline 0x10cc2f400], propertyName = SoftwareVolume1, targetVolume = 1.00, rampDuration = 0.00, synchronous = NO
+2026-12-13 06:00:38.857 Df App[27395:13c17] [com.apple.coremedia:] <<<< FAQ >>>> faq_reset: [0x10c232150:0x10c232460] RP/IL.01 calling FigAudioQueueTimingShimReset
+2026-12-13 06:00:38.858 Df App[27395:13c17] [com.apple.coremedia:] <<<< FAQ TIMING SHIM >>>> FigAudioQueueTimingShimReset: [0x600003006010] Calling AudioQueueReset(0x6b03001)
+2026-12-13 06:00:38.860 Df App[27395:13ba1] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_MentorPrerollComplete: <0x10cd3a120|I/HBX.02> track 2 s, currentOrder 0xbe5ca095cb5c7691 (1003), orderFromPayload 0xbe5ca095cb5c7691 (1003), DidReachPrerollLevel, CURRENT, masterOrder 0xbe5ca095cba86c11 (1000003), waitingForMentorPreroll
+2026-12-13 06:00:38.861 Df App[27395:13b99] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11800) status (-12784)
+2026-12-13 06:00:38.862 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x10d01ae20 - [pageProxyID=10, webPageID=11, PID=28492] WebPageProxy::didStartProvisionalLoadForFrame: frameID=14, isMainFrame=1
+2026-12-13 06:00:38.863 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x115001620 - [PID=28492] WebProcessProxy::didStartProvisionalLoadForMainFrame:
+2026-12-13 06:00:38.870 Df App[27395:13ba1] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBoss_beginPrerollPhase2: <0x10cd3a120|I/HBX.02> Beginning Preroll Phase 2, masterOrder 0xbe5ca095cba86c11 (1000003)
+2026-12-13 06:00:38.871 Df App[27395:13ba1] [com.apple.coremedia:] <<<< VRP >>>> figVideoRenderPipelineRequestDecodeForPreroll: (0x6000039b1380) Renderer preparation for preroll was not requested, continuing preroll without waiting for renderer
+2026-12-13 06:00:38.877 Df App[27395:13b99] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11800) status (-12784)
+2026-12-13 06:00:38.879 Df App[27395:13b99] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11800) status (-12784)
+2026-12-13 06:00:38.880 Df App[27395:13b99] [com.apple.coremedia:] <<<< AVError >>>> AVLocalizedErrorWithUnderlyingOSStatus: Returning error (AVFoundationErrorDomain / -11800) status (-12784)
+2026-12-13 06:00:38.910 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> avplayer_fpNotificationCallback_block_invoke_2: P/IL setting timeControlStatus=2, reasonForWaitingToPlay=(null)
+2026-12-13 06:00:38.911 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_DeferredFirstVideoFrameEnqueued: [0x10cd2f560|P/IL] <0x10d84a000|I/HBX.02> Received first video frame enqueued notification
+2026-12-13 06:00:38.912 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_connectImageQueueToVideoLayer: [0x10cd2f560|P/IL] <0x10d84a000|I/HBX.02> : videoLayerArray [<FigVideoLayer: 0x600000c80780>] associated with CAImageQueueArray [<CAImageQueue 0x10ce3ef20>]
+2026-12-13 06:00:38.913 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_connectLayerSynchronizerToLayer: FigLayerSynchronizerSetLayerArraysWithDeferredTransaction: layersSubjectToImageQueueMediaTiming = (
+    "<FigVideoLayer: 0x600000c80780>"
+), layersNotSubjectToImageQueueMediaTiming = (
+)
+2026-12-13 06:00:38.913 Df App[27395:12ab6] [com.apple.coremedia:] <<<< LayerSync >>>> FigLayerSynchronizerSetLayerArraysWithDeferredTransaction: (0x60000261f120) set layersSubjectToImageQueueMediaTiming ((
+    "<FigVideoLayer: 0x600000c80780>"
+)); layersNotSubjectToImageQueueMediaTiming ((
+))
+2026-12-13 06:00:38.914 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_handleReadyToDisplayVideoLatch: <0x10d84a000|I/HBX.02> Posting kFigPlaybackItemNotification_FirstVideoFrameEnqueued
+2026-12-13 06:00:38.915 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_doingGapless: P/IL YES
+2026-12-13 06:00:38.916 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_scheduleVideoSlotAndVideoTargetConfigurationSwitchAndPossiblyStartBossForNextItem: Current item is the working item
+2026-12-13 06:00:38.931 Df App[27395:13b99] [com.apple.coremedia:] <<<< VRP >>>> videopipelineHandleCompletedDecodeForPrerollNotification: (0x6000039b1380) received CompletedDecodeForPreroll for vmc 0x10e088a00 with requestID 2003
+2026-12-13 06:00:38.932 Df App[27395:12ab6] [com.apple.coremedia:] <<<< LayerSync >>>> figlayersync_getLayerDisplayLatency: layer 0x600000c80780, context 0x0, displayID 0: latency 0.000
+2026-12-13 06:00:38.932 Df App[27395:12ab6] [com.apple.coremedia:] <<<< LayerSync >>>> figlayersync_setLayerTiming: (layer 0x600000c80780) only set layer timeOffset: 0.000000 at hostTime 1443.449962
+2026-12-13 06:00:38.935 Df App[27395:13b99] [com.apple.coremedia:] <<<< VRP >>>> figVideoRenderPipelineCompletedDecodeForPreroll: (0x6000039b1380) all preparation tasks for preroll complete
+2026-12-13 06:00:38.960 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x10d01ae20 - [pageProxyID=10, webPageID=11, PID=28492] WebPageProxy::didNavigateWithNavigationDataShared:
+2026-12-13 06:00:39.002 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x10d01ae20 - [pageProxyID=10, webPageID=11, PID=28492] WebPageProxy::didCommitLoadForFrame: frameID=14, isMainFrame=1
+2026-12-13 06:00:39.008 Df App[27395:12ab6] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for: <WKContentView: 0x10d818e00; frame = (0 0; 0 0); opaque = NO; > force: 0
+2026-12-13 06:00:39.009 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-13 06:00:39.010 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x6000002a08c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-13 06:00:39.010 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-13 06:00:39.011 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x6000002a08c0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-13 06:00:39.011 Df App[27395:12ab6] [com.apple.UIKit:InputSessionChange] -_teardownExistingDelegate:<WKContentView: 0x10d818e00> forSetDelegate:(nil) force:NO delayEndInputSession:NO
+2026-12-13 06:00:39.012 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.03
+2026-12-13 06:00:39.012 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_RemoveFromPlayQueue: [0x600003508e70] P/IL called. item 0x6000039af810 I/HBX.03
+2026-12-13 06:00:39.012 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.04
+2026-12-13 06:00:39.013 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_removeItemFromPlayQueueInternal: [0x600003508e70] P/IL play queue now: [item 0x6000039b0680 I/HBX.02, item 0x600003906f20 I/HBX.04, item 0x6000039070c0 I/HBX.05, item 0x600003909a00 I/HBX.06]
+2026-12-13 06:00:39.013 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.05
+2026-12-13 06:00:39.013 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x10e86ca00 I/HBX.03
+2026-12-13 06:00:39.014 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.06
+2026-12-13 06:00:39.014 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL play queue before flush: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10e86ca00 I/HBX.03 (boss 0x0)]
+2026-12-13 06:00:39.014 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.02
+2026-12-13 06:00:39.014 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL item 0x10e86ca00 I/HBX.03 is after working item 0x10d84a000 I/HBX.02 -- no need to undo any queueing
+2026-12-13 06:00:39.015 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/IL will willChange AVPlayer.currentItem
+2026-12-13 06:00:39.015 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120)]
+2026-12-13 06:00:39.015 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/IL did willChange AVPlayer.currentItem
+2026-12-13 06:00:39.015 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL posting PlayQueueBecameHungry
+2026-12-13 06:00:39.015 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _setCurrentItem:]: currentItem KVO: P/IL updating current item from I/HBX.02 to (null)
+2026-12-13 06:00:39.016 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_RemoveFromPlayQueue: [0x600003508e70] P/IL called. item 0x600003906f20 I/HBX.04
+2026-12-13 06:00:39.016 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL preparing item 0x600003906f20(0x10d83b800) I/HBX.04 for enqueueing
+2026-12-13 06:00:39.016 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: P/IL setting timeControlStatus=1, reasonForWaitingToPlay=AVPlayerWaitingWithNoItemToPlayReason
+2026-12-13 06:00:39.016 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL load ok 0x600003906f20(0x10d83b800) I/HBX.04 already loaded
+2026-12-13 06:00:39.016 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called, enqueuing item 0x600003906f20 I/HBX.04 if appropriate
+2026-12-13 06:00:39.017 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/IL will didChange AVPlayer.currentItem
+2026-12-13 06:00:39.017 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x600003906f20 I/HBX.04. item index is 1 in surrogate playQueue. realPlayer 0x10cd2f560, realItem 0x10d83b800.
+2026-12-13 06:00:39.018 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x600003906f20 I/HBX.04. Real player matches previous item [0x6000039b0680] I/HBX.02 which is enqueued => enqueuing this item now
+2026-12-13 06:00:39.018 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL adding item 0x600003906f20(0x10d83b800) I/HBX.04 to real player play queue
+2026-12-13 06:00:39.018 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _runOnIvarAccessQueueOperationThatMayChangeCurrentItemWithPreflightBlock:modificationBlock:error:]_block_invoke: currentItem KVO: P/IL did didChange AVPlayer.currentItem
+2026-12-13 06:00:39.018 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL item 0x10d83b800 I/HBX.04 after 0x0
+2026-12-13 06:00:39.019 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_establishStereoAudioSpatializationPreferenceForAsset: <0x10d83b800|I/HBX.04>: Stereo Spatialization allowed by default due to asset containing video.
+2026-12-13 06:00:39.020 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue is no longer hungry
+2026-12-13 06:00:39.020 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10d83b800 I/HBX.04 (boss 0x0)]
+2026-12-13 06:00:39.021 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_removeItemFromPlayQueueInternal: [0x600003508e70] P/IL play queue now: [item 0x6000039b0680 I/HBX.02, item 0x6000039070c0 I/HBX.05, item 0x600003909a00 I/HBX.06]
+2026-12-13 06:00:39.021 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x10d83b800 I/HBX.04
+2026-12-13 06:00:39.022 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL play queue before flush: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10d83b800 I/HBX.04 (boss 0x0)]
+2026-12-13 06:00:39.022 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL item 0x10d83b800 I/HBX.04 is after working item 0x10d84a000 I/HBX.02 -- no need to undo any queueing
+2026-12-13 06:00:39.023 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120)]
+2026-12-13 06:00:39.023 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL posting PlayQueueBecameHungry
+2026-12-13 06:00:39.023 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_RemoveFromPlayQueue: [0x600003508e70] P/IL called. item 0x6000039070c0 I/HBX.05
+2026-12-13 06:00:39.024 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL preparing item 0x6000039070c0(0x10d01c600) I/HBX.05 for enqueueing
+2026-12-13 06:00:39.024 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL load ok 0x6000039070c0(0x10d01c600) I/HBX.05 already loaded
+2026-12-13 06:00:39.024 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called, enqueuing item 0x6000039070c0 I/HBX.05 if appropriate
+2026-12-13 06:00:39.024 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x6000039070c0 I/HBX.05. item index is 1 in surrogate playQueue. realPlayer 0x10cd2f560, realItem 0x10d01c600.
+2026-12-13 06:00:39.025 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x6000039070c0 I/HBX.05. Real player matches previous item [0x6000039b0680] I/HBX.02 which is enqueued => enqueuing this item now
+2026-12-13 06:00:39.025 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL adding item 0x6000039070c0(0x10d01c600) I/HBX.05 to real player play queue
+2026-12-13 06:00:39.025 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL item 0x10d01c600 I/HBX.05 after 0x0
+2026-12-13 06:00:39.026 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_establishStereoAudioSpatializationPreferenceForAsset: <0x10d01c600|I/HBX.05>: Stereo Spatialization allowed by default due to asset containing video.
+2026-12-13 06:00:39.026 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue is no longer hungry
+2026-12-13 06:00:39.027 Df App[27395:13b9f] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10d01c600 I/HBX.05 (boss 0x0)]
+2026-12-13 06:00:39.027 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_removeItemFromPlayQueueInternal: [0x600003508e70] P/IL play queue now: [item 0x6000039b0680 I/HBX.02, item 0x600003909a00 I/HBX.06]
+2026-12-13 06:00:39.028 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x10d01c600 I/HBX.05
+2026-12-13 06:00:39.029 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL play queue before flush: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10d01c600 I/HBX.05 (boss 0x0)]
+2026-12-13 06:00:39.029 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL item 0x10d01c600 I/HBX.05 is after working item 0x10d84a000 I/HBX.02 -- no need to undo any queueing
+2026-12-13 06:00:39.030 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120)]
+2026-12-13 06:00:39.030 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL posting PlayQueueBecameHungry
+2026-12-13 06:00:39.030 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_RemoveFromPlayQueue: [0x600003508e70] P/IL called. item 0x600003909a00 I/HBX.06
+2026-12-13 06:00:39.030 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL preparing item 0x600003909a00(0x10e0a8a00) I/HBX.06 for enqueueing
+2026-12-13 06:00:39.030 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_initiateLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL load ok 0x600003909a00(0x10e0a8a00) I/HBX.06 already loaded
+2026-12-13 06:00:39.030 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient endRemoteTextInputSessionWithID:options:completion:]  Ending text input session. sessionID = DB1003E9-1FAF-4796-A4F5-FCA22A5E7854, options = <RTISessionOptions: 0x6000002a07c0; shouldResign = YES; animated = YES; offscreenDirection = 0; enhancedWindowingModeEnabled = NO
+2026-12-13 06:00:39.031 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called, enqueuing item 0x600003909a00 I/HBX.06 if appropriate
+2026-12-13 06:00:39.031 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x600003909a00 I/HBX.06. item index is 1 in surrogate playQueue. realPlayer 0x10cd2f560, realItem 0x10e0a8a00.
+2026-12-13 06:00:39.031 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _endSessionWithID:forServices:options:completion:]  End input session: DB1003E9-1FAF-4796-A4F5-FCA22A5E7854
+2026-12-13 06:00:39.031 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL called for item 0x600003909a00 I/HBX.06. Real player matches previous item [0x6000039b0680] I/HBX.02 which is enqueued => enqueuing this item now
+2026-12-13 06:00:39.032 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: [0x600003508e70] P/IL adding item 0x600003909a00(0x10e0a8a00) I/HBX.06 to real player play queue
+2026-12-13 06:00:39.032 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL item 0x10e0a8a00 I/HBX.06 after 0x0
+2026-12-13 06:00:39.032 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_establishStereoAudioSpatializationPreferenceForAsset: <0x10e0a8a00|I/HBX.06>: Stereo Spatialization allowed by default due to asset containing video.
+2026-12-13 06:00:39.033 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue is no longer hungry
+2026-12-13 06:00:39.033 Df App[27395:13b9e] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_AddToPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10e0a8a00 I/HBX.06 (boss 0x0)]
+2026-12-13 06:00:39.034 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_removeItemFromPlayQueueInternal: [0x600003508e70] P/IL play queue now: [item 0x6000039b0680 I/HBX.02]
+2026-12-13 06:00:39.034 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x10e0a8a00 I/HBX.06
+2026-12-13 06:00:39.035 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL play queue before flush: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120) item 0x10e0a8a00 I/HBX.06 (boss 0x0)]
+2026-12-13 06:00:39.035 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL item 0x10e0a8a00 I/HBX.06 is after working item 0x10d84a000 I/HBX.02 -- no need to undo any queueing
+2026-12-13 06:00:39.036 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560] P/IL play queue now: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120)]
+2026-12-13 06:00:39.037 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL posting PlayQueueBecameHungry
+2026-12-13 06:00:39.037 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_RemoveFromPlayQueue: [0x600003508e70] P/IL called. item 0x6000039b0680 I/HBX.02
+2026-12-13 06:00:39.039 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_removeItemFromPlayQueueInternal: [0x600003508e70] P/IL play queue now: []
+2026-12-13 06:00:39.039 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x10d84a000 I/HBX.02
+2026-12-13 06:00:39.039 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL play queue before flush: [item 0x10d84a000 I/HBX.02 (boss 0x10cd3a120)]
+2026-12-13 06:00:39.039 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_maybeUndoQueueingForItem: [0x10cd2f560] P/IL item 0x10d84a000 I/HBX.02 is current item -- can't avoid a pause when current item has to be changed
+2026-12-13 06:00:39.040 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> FigPlaybackBossSetRateAndAnchorTime: <0x10cd3a120|I/HBX.02> called, newRate = 0.000, itemTime = nan, hostClockTime = nan = now (1443.558) + nan
+2026-12-13 06:00:39.040 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleReachedEndCallbackForTime: <0x10cd3a120|I/HBX.02> called, endTime = nan
+2026-12-13 06:00:39.040 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleAdvanceForOverlappedPlaybackCallbackForTime: <0x10cd3a120|I/HBX.02> called, advanceTime = nan
+2026-12-13 06:00:39.041 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560|P/IL] <0x10d84a000|I/HBX.02> posting ItemStoppedBeingCurrent
+2026-12-13 06:00:39.041 Df App[27395:13b97] [com.apple.coremedia:] <<<< LayerSync >>>> FigLayerSynchronizerSetLayerArrayWithDeferredTransaction: (0x60000261f120) called. layersNotSubjectToImageQueueMediaTiming ((null))
+2026-12-13 06:00:39.041 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> FigPlaybackBossSetRateAndAnchorTime: <0x10cd3a120|I/HBX.02> called, newRate = 0.000, itemTime = nan, hostClockTime = nan = now (1443.559) + nan
+2026-12-13 06:00:39.041 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleReachedEndCallbackForTime: <0x10cd3a120|I/HBX.02> called, endTime = nan
+2026-12-13 06:00:39.042 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> bossScheduleAdvanceForOverlappedPlaybackCallbackForTime: <0x10cd3a120|I/HBX.02> called, advanceTime = nan
+2026-12-13 06:00:39.043 Df App[27395:13b97] [com.apple.coremedia:] <<<< Boss >>>> figPlaybackBossPrerollCompleted: <0x10cd3a120|I/HBX.02> cleaning up for invalidation
+2026-12-13 06:00:39.043 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient endAllowingRemoteTextInput:completion:]  End allowing remote text input: DB1003E9-1FAF-4796-A4F5-FCA22A5E7854
+2026-12-13 06:00:39.044 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _modifyTextEditingAllowedForReason:notify:animated:modifyAllowancesBlock:completion:]  Text editing allowed did change (editingAllowedAfter = NO)
+2026-12-13 06:00:39.047 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_gracefullyRemoveItemFromPlayQueue: [0x10cd2f560] P/IL play queue now: []
+2026-12-13 06:00:39.047 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_stopResetDisturbReprepareAndResumeWithTransaction: [0x10cd2f560] P/IL called for reason: playerfig_RemoveFromPlayQueue
+2026-12-13 06:00:39.048 Df App[27395:12ab6] [com.apple.UIKit:SmartReply] Handling responseContextDidChange - existing: (null), new: (null)
+2026-12-13 06:00:39.050 Df App[27395:13b99] [com.apple.coremedia:] <<<< VRP >>>> figVideoRenderPipelinePostPreparationForPrerollCompletedIfPreviouslyRequested: (0x6000039b1380) posting CompletedRendererPreparationForPreroll for request: 2003
+2026-12-13 06:00:39.064 Df App[27395:13b97] (CoreVideo) pool 0x600003505600 being deallocated [12 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-13 06:00:39.066 Df App[27395:13b97] [com.apple.coremedia:] <<<< FAQ TIMING SHIM >>>> FigAudioQueueTimingShimStop: [0x600003006010] Calling AudioQueueStop(0x6b03001, immediate:1)
+2026-12-13 06:00:39.068 Df App[27395:13b97] [com.apple.coremedia:] <<<< FAQ TIMING SHIM >>>> FigAudioQueueTimingShimStop: [0x600003006010] Calling AudioQueueStop(0x6b03001, immediate:1)
+2026-12-13 06:00:39.072 Df App[27395:13b97] [com.apple.coremedia:] <<<< FAQ >>>> subaq_disposeCAAudioQueue: [0x10c232150:0x10c232460] RP/IL.01 FigAudioQueueTimingShimDispose 0x600003006010
+2026-12-13 06:00:39.072 Df App[27395:13b97] [com.apple.coremedia:] <<<< FAQ TIMING SHIM >>>> FigAudioQueueTimingShimDispose: [0x600003006010] Calling AudioQueueDispose(0x6b03001, immediate:1)
+2026-12-13 06:00:39.073 Df App[27395:12ab6] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 0, fromBecomeFirstResponder: 0 (automaticKeyboard: 1, reloadIdentifier: 97904BAD-6A72-47BC-8269-87763551FE28)
+2026-12-13 06:00:39.075 Df App[27395:12ab6] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <WKContentView: 0x10d818e00; frame = (0 0; 0 0); opaque = NO; >, automaticKeyboard: 1, force: 0
+2026-12-13 06:00:39.075 Df App[27395:13b99] [com.apple.coremedia:] <<<< VMC >>>> vmc2Finalize: Finalized VMC 0x10e088a00 on behalf of client pid 27395
+2026-12-13 06:00:39.076 Df App[27395:13b97] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:557   ~AudioQueueObject: aq@0x10e06cc00: Deleting
+2026-12-13 06:00:39.076 Df App[27395:12ab6] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, disableAutomaticKeyboardUI return empty
+2026-12-13 06:00:39.078 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_getNextPlaybackState: [0x10cd2f560] P/IL new playback state: WaitingForPlaybackItem (Player) (playerRate: 1.000), WILL NOT update boss rate (nan), previous state: Playing, change reason: CurrentItemChanged, playthrough prediction: unknown, options: None
+2026-12-13 06:00:39.080 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-13 06:00:39.082 Df App[27395:13b99] [com.apple.coremedia:] <<<< IQ-CA >>>> piqca_gmstats_dump: FIQCA(0x10e891200) client pid 27395 (App), timebase rate: 0.00, layer time: 0.000 s, host: 1443.600 s, diff: 1443.600 s; iq unconsumed: 12, min: 0.000, max: 0.183; preventsDisplaySleep: NO
+2026-12-13 06:00:39.082 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x6000002a0a80> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-13 06:00:39.082 Df App[27395:13b99] [com.apple.coremedia:] <<<< IQ-CA >>>> piqca_gmstats_dump: FIQCA(0x10e891200) recent frames: enqueued: 12, displayed: 0, dropped: 0, flushed: 0, evicted: 0, >16ms late: 0
+2026-12-13 06:00:39.083 Df App[27395:13b99] [com.apple.coremedia:] <<<< IQ-CA >>>> piqca_gmstats_dump: FIQCA(0x10e891200) most recently enqueued:
+Enqueued Pixel Buffer:420v, 350 x 206 [
+{PTS: 0.133 s, enqueued at: host 1443.430 s (media 0.000 s)},
+{PTS: 0.150 s, enqueued at: host 1443.434 s (media 0.000 s)},
+{PTS: 0.167 s, enqueued at: host 1443.439 s (media 0.000 s)},
+{PTS: 0.183 s, enqueued at: host 1443.443 s (media 0.000 s)},
+]
+2026-12-13 06:00:39.083 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-13 06:00:39.083 Df App[27395:13b99] [com.apple.coremedia:] <<<< IQ-CA >>>> piqca_gmstats_dump: FIQCA(0x10e891200) most recently displayed:
+(null)
+2026-12-13 06:00:39.084 Df App[27395:12ab6] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x6000002a0a80> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-13 06:00:39.084 Df App[27395:12ab6] [com.apple.UIKit:InputSessionChange] -_teardownExistingDelegate:(nil) forSetDelegate:<WKContentView: 0x10d818e00> force:NO delayEndInputSession:NO
+2026-12-13 06:00:39.085 Df App[27395:13b99] [com.apple.coremedia:] <<<< IQ-CA >>>> piqca_finalize: Finalized IQ 0x10e891200 on behalf of client pid 27395 (App)
+2026-12-13 06:00:39.088 Df App[27395:12ab6] [com.apple.UIKit:SmartReply] Handling responseContextDidChange - existing: (null), new: (null)
+2026-12-13 06:00:39.108 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient beginAllowingRemoteTextInput:]  Begin allowing remote text input: DB1003E9-1FAF-4796-A4F5-FCA22A5E7854
+2026-12-13 06:00:39.109 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _modifyTextEditingAllowedForReason:notify:animated:modifyAllowancesBlock:completion:]  Text editing allowed did change (editingAllowedAfter = YES)
+2026-12-13 06:00:39.118 Df App[27395:12ab6] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x60000350c210>; (empty)> windowScene: <UIWindowScene: 0x10ce09340; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 8A39413E-B676-42F0-884A-80EB5A652E22; activationState: UISceneActivationStateForegroundActive>
+2026-12-13 06:00:39.118 Df App[27395:12ab6] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 1; isMinimized: NO
+2026-12-13 06:00:39.119 Df App[27395:12ab6] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-13 06:00:39.119 Df App[27395:12ab6] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:textSuggestionsChanged:]  Text input session suggestions changed. sessionID = DB1003E9-1FAF-4796-A4F5-FCA22A5E7854
+2026-12-13 06:00:39.120 E  App[27395:12ab6] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:textSuggestionsChanged:]  Can only set suggestions for an active session. sessionID = DB1003E9-1FAF-4796-A4F5-FCA22A5E7854
+2026-12-13 06:00:39.427 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:00:39.662 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.662 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.01
+2026-12-13 06:00:39.664 Df App[27395:12ab6] [com.apple.coremedia:] <<<< FigDeferredTransaction >>>> fdt_commitTransactionOnMainQueue: Warning: deferred transaction <FigDeferredTransaction 0x60000175ea40, wants CATransaction, is committed
+Changes:
+<FigDeferredTransactionChange 0x600000c87930
+unknown caller requesting to
+
+0x7ff813cfefe0>
+
+Post commit changes:
+> was delayed by 0.623s before it began running
+2026-12-13 06:00:39.664 Df App[27395:12ab6] [com.apple.coremedia:] <<<< FigDeferredTransaction >>>> fdt_commitTransactionOnMainQueue: Warning: deferred transaction <FigDeferredTransaction 0x60000172e440, wants CATransaction, is committed
+Changes:
+<FigDeferredTransactionChange 0x600000c866d0
+unknown caller requesting to
+
+0x7ff813cfe03a>
+
+Post commit changes:
+> was delayed by 0.618s before it began running
+2026-12-13 06:00:39.672 E  App[27395:12ab6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-13 06:00:39.673 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.02
+2026-12-13 06:00:39.673 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.03
+2026-12-13 06:00:39.674 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.04
+2026-12-13 06:00:39.674 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.05
+2026-12-13 06:00:39.674 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer _removeItem:]: currentItem KVO: P/IL called with I/HBX.06
+2026-12-13 06:00:39.674 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.675 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.02
+2026-12-13 06:00:39.676 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039b0680] I/HBX.02 called
+2026-12-13 06:00:39.676 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.677 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10d84a000|I/HBX.02> called
+2026-12-13 06:00:39.677 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.03
+2026-12-13 06:00:39.679 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039b0680] I/HBX.02 called
+2026-12-13 06:00:39.680 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039af810] I/HBX.03 called
+2026-12-13 06:00:39.681 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10e86ca00|I/HBX.03> called
+2026-12-13 06:00:39.681 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039af810] I/HBX.03 called
+2026-12-13 06:00:39.701 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _updateVisibleContentRects:] - have not received a commit 68.02s after visible content rect update; lastTransactionID 0
+2026-12-13 06:00:39.701 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _updateVisibleContentRects:] - scroll view state is non-stable, bailing (shouldDeferGeometryUpdates 0, dynamicViewportUpdateMode 0, needsResetViewStateAfterCommitLoadForMainFrame 1, sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-13 06:00:39.705 Df App[27395:12ab6] (CoreVideo) pool 0x0 being deallocated [0 in use, 0 free] _targetBufferCountsBitfield 0x0
+2026-12-13 06:00:39.707 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_setClientVideoLayerArray: [0x10cd2f560] P/IL: clientLayerArray [] associated with videoLayerArray []
+2026-12-13 06:00:39.708 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x600003906f20] I/HBX.04 called
+2026-12-13 06:00:39.708 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayer >>>> -[AVPlayer dealloc]: AVPlayer [0x600000287e40] P/IL releasing figPlayer 0x600003702340
+2026-12-13 06:00:39.708 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10d83b800|I/HBX.04> called
+2026-12-13 06:00:39.708 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x600003909a00] I/HBX.06 called
+2026-12-13 06:00:39.709 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10e0a8a00|I/HBX.06> called
+2026-12-13 06:00:39.709 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039070c0] I/HBX.05 called
+2026-12-13 06:00:39.710 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient beginRemoteTextInputSessionWithID:options:documentTraits:initialDocumentState:]_block_invoke  Connection to service with mach name com.apple.rti-screencontinuity was invalidated. Attempting to create a new connection.
+2026-12-13 06:00:39.710 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> itemfig_Invalidate: <0x10d01c600|I/HBX.05> called
+2026-12-13 06:00:39.711 Df App[27395:12ab6] [com.apple.xpc:connection] [0x10ce3bc20] activating connection: mach=true listener=false peer=false name=com.apple.rti-screencontinuity
+2026-12-13 06:00:39.711 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_Invalidate: [0x600003508e70] P/IL called
+2026-12-13 06:00:39.712 Df App[27395:12ab6] [com.apple.xpc:connection] [0x10ce3bc20] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-13 06:00:39.712 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_Invalidate: [0x10cd2f560] P/IL
+2026-12-13 06:00:39.712 Df App[27395:12ab6] [com.apple.xpc:connection] [0x10ce3bc20] invalidated after a failed init
+2026-12-13 06:00:39.713 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_RemoveFromPlayQueue: [0x10cd2f560] P/IL item 0x0
+2026-12-13 06:00:39.713 Df App[27395:12ab6] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _beginSessionWithID:forServices:force:]  Begin text input session. sessionID = DB1003E9-1FAF-4796-A4F5-FCA22A5E7854, options = <RTISessionOptions: 0x6000002985a0; shouldResign = NO; animated = YES; offscreenDirection = 0; enhancedWindowingModeEnabled = NO
+2026-12-13 06:00:39.713 Df App[27395:12b24] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _configureConnection:withMachName:]_block_invoke  Client connection to service was invalidated: <NSXPCConnection: 0x600003305220> connection to service named com.apple.rti-screencontinuity
+2026-12-13 06:00:39.713 Df App[27395:13b97] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlayer_Finalize: [0x600003508e70] P/IL called
+2026-12-13 06:00:39.727 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.727 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.06
+2026-12-13 06:00:39.728 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x600003909a00] I/HBX.06 called
+2026-12-13 06:00:39.728 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.729 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.05
+2026-12-13 06:00:39.731 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x6000039070c0] I/HBX.05 called
+2026-12-13 06:00:39.732 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: called
+2026-12-13 06:00:39.733 Df App[27395:12ab6] [com.apple.coremedia:] <<<< AVPlayerItem >>>> -[AVPlayerItem dealloc]: currentItem KVO: I/HBX.04
+2026-12-13 06:00:39.734 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigPlayerSurrogate >>>> surrogatePlaybackItem_Invalidate: [0x600003906f20] I/HBX.04 called
+2026-12-13 06:00:39.734 Df App[27395:12ab6] [com.apple.coremedia:player] <<<< FigFilePlayer >>>> playerfig_Invalidate: [0x10cd2f560] P/IL
+2026-12-13 06:00:39.735 Df App[27395:12ab6] [com.apple.coremedia:] <<< URLAsset >>> URLAssetFinalize: Called for asset 0x60000173f840
+2026-12-13 06:00:39.737 Df App[27395:12ab6] [com.apple.coremedia:] <<<< FigCustomURLHandling >>>> curll_invalidate: 0x60000293af40 called
+2026-12-13 06:00:39.835 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000c60 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:39.873 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000cc0 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:40.096 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000c60 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:40.096 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000cc0 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:41.627 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _didCommitLayerTree:] - received a commit (1) while deferring visible content rect updates (dynamicViewportUpdateMode 0, needsResetViewStateAfterCommitLoadForMainFrame 1 (wants commit 2), sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-13 06:00:41.627 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _didCommitLayerTree:] - finally received commit 69.95s after visible content rect update request; transactionID 1
+2026-12-13 06:00:41.637 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _updateVisibleContentRects:] - scroll view state is non-stable, bailing (shouldDeferGeometryUpdates 0, dynamicViewportUpdateMode 0, needsResetViewStateAfterCommitLoadForMainFrame 1, sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-13 06:00:45.684 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _didCommitLayerTree:] - received a commit (2) while deferring visible content rect updates (dynamicViewportUpdateMode 0, needsResetViewStateAfterCommitLoadForMainFrame 1 (wants commit 2), sizeChangedSinceLastVisibleContentRectUpdate 0, [_scrollView isZoomBouncing] 0, currentlyAdjustingScrollViewInsetsForKeyboard 0)
+2026-12-13 06:00:45.685 Df App[27395:12ab6] [com.apple.WebKit:ViewState] 0x10e02d800 (pageProxyID=10) -[WKWebView _updateVisibleContentRects:] - performing first visible content rect update after deferring updates
+2026-12-13 06:00:48.641 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000c60 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::Activity: Starting foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:48.804 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x10d01ae20 - [pageProxyID=10, webPageID=11, PID=28492] WebPageProxy::didFinishDocumentLoadForFrame: frameID=14, isMainFrame=1
+2026-12-13 06:00:48.982 Df App[27395:12ab6] [com.apple.WebKit:Loading] 0x10d01ae20 - [pageProxyID=10, webPageID=11, PID=28492] WebPageProxy::didFinishLoadForFrame: frameID=14, isMainFrame=1
+2026-12-13 06:00:48.983 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115005510 - NavigationState will release its process network assertion soon because the page load completed
+2026-12-13 06:00:48.986 E  App[27395:12ab6] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-13 06:00:48.986 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115000c60 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'WebPageProxy::runJavaScriptInFrameInScriptWorld'
+2026-12-13 06:00:51.983 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115005510 NavigationState is releasing background process assertion because a page load completed
+2026-12-13 06:00:51.983 Df App[27395:12ab6] [com.apple.WebKit:ProcessSuspension] 0x115007e60 - [PID=28492, throttler=0x1150016b0] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-12-13 06:01:02.483 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.484 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.485 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.485 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.485 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.485 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:02.485 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.095 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.095 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.095 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.095 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.095 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.096 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.096 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.097 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.097 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:03.097 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:05.701 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:08.623 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:08.623 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:09.258 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:01:13.374 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:02:02.440 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:02:02.468 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:02:11.977 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:02:12.328 E  App[27395:13c00] [com.apple.coreaudio:AMCP] 128259          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 06:02:29.429 A  App[27395:14e6f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-13 06:02:30.040 A  App[27395:14e6f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
