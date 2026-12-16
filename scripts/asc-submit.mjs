@@ -39,6 +39,20 @@ try {
     const rdx = await api('GET', `/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({})); if (rdx.data) { const a = rdx.data.attributes; show('review contact', { first: !!a.contactFirstName, last: !!a.contactLastName, phone: !!a.contactPhone, email: !!a.contactEmail }); }
     for (const l of vl) { const a = (await api('GET', `/v1/appStoreVersionLocalizations/${l.id}`)).data.attributes; show('listing ' + l.attributes.locale, { desc: (a.description || '').length, kw: !!a.keywords, support: a.supportUrl, marketing: a.marketingUrl }); }
   }
+
+  if (MODE === 'check') {
+    const D = (k, o) => say('DEEP', k + ':', typeof o === 'string' ? o : JSON.stringify(o).slice(0, 1200));
+    let url = `/v2/appAvailabilities/${app.id}/territoryAvailabilities?include=territory&limit=200`, on = 0, off = [], tot = 0;
+    while (url) { const r = await api('GET', url); for (const t of r.data) { tot++; const id = ((t.relationships.territory || {}).data || {}).id; if (t.attributes.available) on++; else off.push(id); }
+      url = r.links && r.links.next ? r.links.next.replace('https://api.appstoreconnect.apple.com', '') : null; }
+    D('territories', { total: tot, available: on, off: off.slice(0, 20) });
+    const subs = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data;
+    for (const sb of subs) { const it = await api('GET', `/v1/reviewSubmissions/${sb.id}/items?include=appStoreVersion`).catch(e => ({ data: [], err: e.message }));
+      D('submission ' + sb.id.slice(0, 8), { state: sb.attributes.state, submittedDate: sb.attributes.submittedDate, platform: sb.attributes.platform, items: it.data.map(i => [i.attributes.state, ((i.relationships.appStoreVersion || {}).data || {}).id]) }); }
+    const ver = (await api('GET', `/v1/appStoreVersions/${v.id}`)).data.attributes; D('version', { appStoreState: ver.appStoreState, appVersionState: ver.appVersionState, createdDate: ver.createdDate });
+    const ag = await api('GET', `/v1/apps/${app.id}/appStoreVersionExperimentsV2`).catch(() => null);
+    const bl = await api('GET', `/v1/apps/${app.id}/betaAppReviewDetail`).catch(e => ({ err: e.message.slice(0, 200) })); 
+  }
   if (MODE === 'meta') {
     const M = JSON.parse(fs.readFileSync('scripts/listing-1.0.json', 'utf8'));
     for (const i of info) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data;
