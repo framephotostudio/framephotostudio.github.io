@@ -53,6 +53,18 @@ try {
     const ag = await api('GET', `/v1/apps/${app.id}/appStoreVersionExperimentsV2`).catch(() => null);
     const bl = await api('GET', `/v1/apps/${app.id}/betaAppReviewDetail`).catch(e => ({ err: e.message.slice(0, 200) })); 
   }
+
+  if (MODE === 'release') {
+    const st = (await api('GET', `/v1/appStoreVersions/${v.id}`)).data.attributes;
+    say('Before release, version state:', st.appStoreState, '/', st.appVersionState);
+    if (st.appStoreState !== 'PENDING_DEVELOPER_RELEASE' && st.appVersionState !== 'PENDING_DEVELOPER_RELEASE') { say('NOT RELEASED: version is not approved and waiting for release'); }
+    else {
+      await api('POST', '/v1/appStoreVersionReleaseRequests', { data: { type: 'appStoreVersionReleaseRequests', relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+      say('RELEASE REQUESTED');
+      await new Promise(r => setTimeout(r, 20000));
+      const a = (await api('GET', `/v1/appStoreVersions/${v.id}`)).data.attributes; say('After release, version state:', a.appStoreState, '/', a.appVersionState);
+    }
+  }
   if (MODE === 'meta') {
     const M = JSON.parse(fs.readFileSync('scripts/listing-1.0.json', 'utf8'));
     for (const i of info) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data;
