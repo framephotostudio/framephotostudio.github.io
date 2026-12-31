@@ -65,6 +65,20 @@ try {
       const a = (await api('GET', `/v1/appStoreVersions/${v.id}`)).data.attributes; say('After release, version state:', a.appStoreState, '/', a.appVersionState);
     }
   }
+
+  if (MODE === 'sales') {
+    const zlib = await import('node:zlib'); let total = 0, upd = 0;
+    for (const d of ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30']) {
+      const r = await fetch(`https://api.appstoreconnect.apple.com/v1/salesReports?filter[frequency]=DAILY&filter[reportType]=SALES&filter[reportSubType]=SUMMARY&filter[vendorNumber]=95028498&filter[reportDate]=${d}&filter[version]=1_1`, { headers: { Authorization: 'Bearer ' + jwt(), Accept: 'application/a-gzip' } });
+      if (!r.ok) { const t = await r.text(); say('SALES', d, 'no report:', r.status, (t.match(/"detail" : "([^"]+)"/) || [,''])[1] || t.slice(0, 200)); continue; }
+      const txt = zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString();
+      const rows = txt.trim().split('\n'); const h = rows[0].split('\t'); const iU = h.indexOf('Units'), iT = h.indexOf('Product Type Identifier'), iA = h.indexOf('Apple Identifier'), iC = h.indexOf('Country Code');
+      let n = 0, u = 0; const cc = {};
+      for (const row of rows.slice(1)) { const c = row.split('\t'); if (c[iA] !== app.id) continue; const units = +c[iU] || 0; if (/^1/.test(c[iT])) { n += units; cc[c[iC]] = (cc[c[iC]] || 0) + units; } else if (/^7/.test(c[iT])) u += units; }
+      total += n; upd += u; say('SALES', d, 'downloads:', n, Object.keys(cc).length ? JSON.stringify(cc) : '');
+    }
+    say('SALES TOTAL downloads:', total, '| updates:', upd);
+  }
   if (MODE === 'meta') {
     const M = JSON.parse(fs.readFileSync('scripts/listing-1.0.json', 'utf8'));
     for (const i of info) { const loc = (await api('GET', `/v1/appInfos/${i.id}/appInfoLocalizations`)).data;
