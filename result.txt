@@ -1,0 +1,23 @@
+App: Face Couture: Platform Pack 6825448540
+Version 1.0 state: READY_FOR_SALE | release: MANUAL
+Build attached now: 46
+Build 46 processing: VALID | expired: false | encryption answered: yes (none)
+App info state: READY_FOR_SALE | age rating: FOUR_PLUS
+  Name: Face Couture: Platform Pack | Subtitle: Portraits sized for every app | Privacy URL: https://facecouture.app/privacy.html
+Listing en-US | keywords: pfp,profile picture,story size,safe zone,cover photo,headshot,dating photo,work photo,resize | description mentions AI/price: no | support: https://facecouture.app/support.html
+  Screenshot sets: APP_IPHONE_67
+Review notes now: "Face Couture is an original app built from scratch for this account; it uses no template and is our first app. Version 1" | demo account required: false
+Review submission b8e55bed-36b6-40c9-b90d-cafdf4adf0e0 state: COMPLETE 2026-12-13T06:26:56.235Z
+Review submission a302fab1-3a39-4c31-b63a-ae5be06b6eb9 state: COMPLETE 2026-11-03T19:22:28.066Z
+DIAG app: {"contentRights":"DOES_NOT_USE_THIRD_PARTY_CONTENT","primaryLocale":"en-US"}
+DIAG version: {"copyright":"© 2026 Always Luxe","releaseType":"MANUAL","earliest":null,"downloadable":true}
+DIAG age rating blanks: ["kidsAgeBand","gracRatingClassificationNumber","developerAgeRatingInfoUrl"]
+DIAG category: "PHOTO_AND_VIDEO"
+DIAG price schedule: "set"
+DIAG availability: {"availableInNewTerritories":true}
+DIAG review contact: {"first":true,"last":true,"phone":true,"email":true}
+DIAG listing en-US: {"desc":1372,"kw":true,"support":"https://facecouture.app/support.html","marketing":"https://facecouture.app"}
+DEEP territories: {"total":175,"available":174,"off":["CHN"]}
+DEEP submission b8e55bed: {"state":"COMPLETE","submittedDate":"2026-12-13T06:26:56.235Z","platform":"IOS","items":[["APPROVED","a9d75c09-103e-41ba-9390-3f26d32c28cf"]]}
+DEEP submission a302fab1: {"state":"COMPLETE","submittedDate":"2026-11-03T19:22:28.066Z","platform":"IOS","items":[["REMOVED","a9d75c09-103e-41ba-9390-3f26d32c28cf"]]}
+DEEP version: {"appStoreState":"READY_FOR_SALE","appVersionState":"READY_FOR_DISTRIBUTION","createdDate":"2026-10-21T10:16:19-07:00"}
