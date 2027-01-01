@@ -68,7 +68,7 @@ try {
 
   if (MODE === 'sales') {
     const zlib = await import('node:zlib'); let total = 0, upd = 0;
-    for (const d of ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30']) {
+    for (const d of ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31']) {
       const r = await fetch(`https://api.appstoreconnect.apple.com/v1/salesReports?filter[frequency]=DAILY&filter[reportType]=SALES&filter[reportSubType]=SUMMARY&filter[vendorNumber]=95028498&filter[reportDate]=${d}&filter[version]=1_1`, { headers: { Authorization: 'Bearer ' + jwt(), Accept: 'application/a-gzip' } });
       if (!r.ok) { const t = await r.text(); say('SALES', d, 'no report:', r.status, (t.match(/"detail" : "([^"]+)"/) || [,''])[1] || t.slice(0, 200)); continue; }
       const txt = zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString();
